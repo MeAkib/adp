@@ -1,0 +1,83 @@
+<mxfile host="adp-sample">
+  <diagram id="apac" name="Manila network">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zone" value="Manila DC" style="rounded=1;arcSize=2;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="160" y="20" width="760" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="staff" value="Staff" style="shape=mxgraph.cisco.computers_and_peripherals.workstation;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="60" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="rtr" value="RTR-APAC-01" style="shape=mxgraph.cisco.routers.router;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="60" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" value="Firewall" style="shape=mxgraph.cisco.security.firewall;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="180" width="40" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sw" value="Core switch" style="shape=mxgraph.cisco.switches.layer_3_switch;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="320" width="60" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="host" value="Host SRV-APAC-01" style="swimlane;container=1;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="330" y="250" width="320" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Web VM&lt;br&gt;VM-WEB-01" style="shape=mxgraph.cisco.servers.fileserver;html=1;" vertex="1" parent="host">
+          <mxGeometry x="30" y="120" width="45" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app1" value="VM-APP-01" style="shape=mxgraph.cisco.servers.fileserver;html=1;" vertex="1" parent="host">
+          <mxGeometry x="200" y="120" width="45" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="app3" value="App VM 3 (new)" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="host">
+          <mxGeometry x="200" y="40" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="billing" value="Billing DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="260" width="60" height="70" as="geometry" />
+        </mxCell>
+        <UserObject label="Orders" assetId="DB-MNL-ORD" id="orders">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=8;" vertex="1" parent="1">
+            <mxGeometry x="760" y="400" width="60" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="nas" value="NAS box" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="520" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Legend: solid = production, dashed = backup" style="text;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="280" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="staff" target="rtr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="rtr" target="fw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="fw" target="sw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="sw" target="web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="web" target="app1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="app1" target="orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6l" value="SQL" style="edgeLabel;html=1;" vertex="1" connectable="0" parent="e6">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="SQL" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="app3" target="billing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Nightly backup" style="edgeStyle=orthogonalEdgeStyle;dashed=1;html=1;" edge="1" parent="1" source="orders" target="nas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="endArrow=none;html=1;" edge="1" parent="1" source="sw">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

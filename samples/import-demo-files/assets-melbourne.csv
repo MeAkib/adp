@@ -1,0 +1,7 @@
+﻿Asset ID;Name;Type;Location;Data classes;OS;IP;Owner;Vendor
+SRV-MEL-01;Host SRV-MEL-01;Host;Melbourne DC;;VMware ESXi 8.0;10.40.0.10;Infra team;Dell
+VM-DR-01;DR VM 1;Virtual machine;Melbourne DC;"Personal, Health";RHEL 9.4;10.40.1.11;HR IT;VMware
+VM-DR-02;DR VM 2;Virtual machine;Melbourne DC;Personal;RHEL 9.4;10.40.1.12;HR IT;VMware
+ST-MEL-01;Replica storage;Storage;Melbourne DC;Confidential;;10.40.2.5;Infra team;"NetApp, Inc."
+FW-MEL-01;DR firewall;Firewall;Melbourne DC;;FortiOS 7.4;10.40.0.1;Security team;Fortinet
+DB-HR-01;HR DB;Database;Sydney DC;"Personal, Health";;10.10.2.15;HR Platform team;
