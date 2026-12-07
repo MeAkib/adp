@@ -1,0 +1,88 @@
+# Local development (PostgreSQL 18 + Mailpit), and optionally the whole app in containers.
+#
+#   pnpm db:up        database only (start and wait until healthy)
+#   pnpm mail:up      Mailpit: catches every email the API sends; inbox at http://localhost:8025
+#   pnpm db:down      stop everything (data is kept in the "pgdata" volume)
+#   pnpm db:reset     delete all data, start again, run migrations
+#   pnpm stack:up     everything in Docker: db + mailpit + api (:3333) + web (:3000)  [profile "app"]
+#   pnpm stack:down
+name: adp
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-adp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+      POSTGRES_DB: ${POSTGRES_DB:-adp}
+      TZ: UTC
+    ports:
+      # 127.0.0.1 only: the DB is not exposed to your network.
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
+    volumes:
+      # PostgreSQL 18 image change: mount /var/lib/postgresql, NOT /var/lib/postgresql/data.
+      # (Data lives in /var/lib/postgresql/18/docker; the old path makes the container exit.)
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Development mail server (MIT): nothing leaves your machine. Never use it in production.
+  mailpit:
+    image: axllent/mailpit:v1.29
+    restart: unless-stopped
+    ports:
+      # SMTP. The host port follows SMTP_PORT in .env, so the API (SMTP_HOST=localhost) and Mailpit always match.
+      # Change it if 1025 is taken (on some Windows machines a system service holds 1025).
+      - '127.0.0.1:${SMTP_PORT:-1025}:1025'
+      - '127.0.0.1:8025:8025' # inbox in the browser
+    environment:
+      MP_MAX_MESSAGES: 5000
+
+  api:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-adp}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-adp}
+      WEB_ORIGIN: http://localhost:3000
+      AUTH_MODE: session
+      # plain http on localhost; behind HTTPS leave it out (on by default in production)
+      COOKIE_SECURE: 'false'
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      APPROVAL_STEPS: ${APPROVAL_STEPS:-1}
+      # first start on an empty database: create this admin and log a set-password link
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-admin@example.com}
+      BOOTSTRAP_ADMIN_NAME: ${BOOTSTRAP_ADMIN_NAME:-Administrator}
+      BOOTSTRAP_ORG: ${BOOTSTRAP_ORG:-Organization}
+    ports:
+      - '127.0.0.1:3333:3333'
+
+  web:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        # the browser calls the API here
+        NEXT_PUBLIC_API_URL: http://localhost:3333/api
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:3000:3000'
+
+volumes:
+  pgdata:
