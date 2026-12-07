@@ -1,0 +1,8 @@
+# Keep LF everywhere (Prettier uses LF). Avoids whole-file diffs on Windows with core.autocrlf.
+* text=auto eol=lf
+
+# Binary files: never touch line endings, no text diffs
+*.xlsx binary
+*.vsdx binary
+*.png binary
+*.ico binary

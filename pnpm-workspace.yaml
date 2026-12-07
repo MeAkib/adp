@@ -1,0 +1,12 @@
+# pnpm workspace (pnpm 12). All pnpm settings live here; .npmrc is only for registry/auth.
+packages:
+  - apps/*
+  - packages/*
+
+# Dependencies may run install scripts only if listed here (pnpm blocks the rest and fails the
+# install). Add a package only after checking why it needs a script.
+allowBuilds:
+  '@parcel/watcher': true # native file watcher (Next.js / Nx)
+  '@swc/core': true # checks its native binary
+  esbuild: true # installs its native binary
+  nx: true # sets up Nx native bindings
