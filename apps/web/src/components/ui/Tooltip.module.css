@@ -1,0 +1,39 @@
+.anchor {
+  display: inline-flex;
+}
+/* let hover reach the wrapper when the button inside is disabled */
+.anchor > :disabled {
+  pointer-events: none;
+}
+
+.positioner {
+  z-index: var(--z-tooltip);
+}
+
+.popup {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-inverse-bg);
+  color: var(--color-on-inverse);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 100ms ease,
+    transform 100ms ease;
+}
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.popup[data-instant] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    transition: none;
+  }
+}

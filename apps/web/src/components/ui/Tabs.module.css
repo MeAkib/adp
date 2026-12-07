@@ -1,0 +1,58 @@
+.root {
+  display: contents;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border: none;
+  background: none;
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.tab:hover {
+  color: var(--color-text);
+}
+.tab[data-active] {
+  color: var(--color-text);
+}
+.tab:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* moving underline under the active tab */
+.indicator {
+  position: absolute;
+  bottom: -1px;
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  height: 2px;
+  background: var(--color-primary);
+  transition:
+    left 160ms ease,
+    width 160ms ease;
+}
+
+.panel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}

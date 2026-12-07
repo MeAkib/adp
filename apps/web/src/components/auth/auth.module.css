@@ -1,0 +1,77 @@
+.page {
+  min-height: calc(100vh - var(--header-h));
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  background: var(--color-bg);
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.card h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+.lead {
+  margin: 0 0 20px;
+  color: var(--color-text-2);
+}
+
+.form {
+  display: grid;
+}
+.submit {
+  width: 100%;
+  justify-content: center;
+  height: 36px;
+  margin-top: 4px;
+}
+
+.error {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-removed-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-removed-bg);
+  color: var(--color-removed);
+  font-size: 13px;
+}
+.ok {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-info-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-info-text);
+  font-size: 13px;
+}
+
+.foot {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-2);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.foot a {
+  color: var(--color-primary);
+}
+
+.demo {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+.demo code {
+  font-size: 12px;
+}

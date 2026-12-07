@@ -1,0 +1,46 @@
+/* ---------------- banners ---------------- */
+.banners {
+  display: grid;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid;
+}
+
+.banner svg {
+  flex: none;
+}
+
+.bannerAction {
+  margin-left: auto;
+  height: 26px;
+}
+
+.bannerAmber {
+  background: var(--color-pending-bg);
+  color: var(--color-pending-text);
+  border-color: var(--color-pending-border);
+}
+
+.bannerBlue {
+  background: var(--color-primary-soft);
+  color: var(--color-info-text);
+  border-color: var(--color-info-border);
+}
+
+.bannerRed {
+  background: var(--color-removed-bg);
+  color: var(--color-removed);
+  border-color: var(--color-removed-border);
+}
+
+.bannerGrey {
+  background: var(--color-surface-muted);
+  color: var(--color-text-2);
+  border-color: var(--color-border);
+}

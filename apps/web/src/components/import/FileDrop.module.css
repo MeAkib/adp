@@ -1,0 +1,20 @@
+/* ---------- drop zone ---------- */
+.drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 44px 24px;
+  border: 2px dashed var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.dropOver {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.dropIcon {
+  color: var(--color-primary);
+}

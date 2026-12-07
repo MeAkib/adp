@@ -1,0 +1,106 @@
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 24px 120px;
+}
+
+.wide {
+  max-width: 1360px;
+}
+
+.page h1 {
+  font-size: 24px;
+  margin: 6px 0 6px;
+}
+
+.page h2 {
+  font-size: 15px;
+}
+
+.page > p {
+  margin: 0 0 18px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.error {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--color-removed-bg);
+  color: var(--color-removed);
+}
+
+.sample {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 12px;
+}
+
+.empty {
+  padding: 16px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- sticky footer ---------- */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-up);
+}
+
+.footer p {
+  margin: 0 auto 0 0;
+  font-size: 13px;
+}
+
+.footerError {
+  margin: 0;
+  color: var(--color-removed);
+  font-weight: 500;
+}

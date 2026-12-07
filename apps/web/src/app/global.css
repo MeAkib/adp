@@ -1,0 +1,410 @@
+/*
+ * Design tokens, in two layers. This is NOT the final design.
+ *
+ * 1. Palette: raw colours with neutral names (--blue-600). Only this file uses them.
+ * 2. Roles: what a colour is for (--color-primary). Components use ONLY roles.
+ *
+ * To apply the final design, change the palette values and the role mapping here.
+ * Components should not need to change. The diagram engine reads the --diagram-* roles.
+ */
+:root {
+  /* ---------- 1. palette ---------- */
+  --white: #ffffff;
+  --gray-25: #fafbfc;
+  --gray-50: #f7f8fa;
+  --gray-75: #f5f6f8;
+  --gray-100: #eef0f3;
+  --gray-200: #e2e5ea;
+  --gray-300: #c9d0da;
+  --gray-350: #c3cad5;
+  --gray-400: #9aa3af;
+  --gray-450: #8c97a8;
+  --gray-500: #5b6472;
+  --gray-600: #4b5563;
+  --gray-900: #141a23;
+
+  --navy-200: #c7d0dd;
+  --navy-300: #9fb3cf;
+  --navy-600: #34557f;
+  --navy-700: #2c4262;
+  --navy-900: #172a42;
+  --navy-950: #0e1a2b;
+
+  --blue-50: #eef3fd;
+  --blue-100: #d5e1fa;
+  --blue-400: #4c8df6;
+  --blue-600: #2f6fe4;
+  --blue-700: #1f5fd1;
+  --blue-900: #1e3a8a;
+
+  --amber-50: #fff8eb;
+  --amber-200: #f3dfb8;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --green-50: #eef8f0;
+  --green-700: #15803d;
+  --red-50: #fef3f2;
+  --red-200: #f6d3cf;
+  --red-700: #b42318;
+
+  --pink-50: #fdf2f7;
+  --pink-600: #be3a7c;
+  --pink-800: #9d174d;
+  --cobalt-50: #f3f7fe;
+  --cobalt-600: #2f5fd0;
+  --cobalt-800: #1e40af;
+  --teal-50: #eefaf7;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  --violet-50: #f5f1fd;
+  --violet-600: #6d3fc0;
+  --violet-800: #5b21b6;
+
+  /* ---------- 2. roles ---------- */
+  /* surfaces */
+  --color-bg: var(--gray-75);
+  --color-surface: var(--white);
+  --color-surface-subtle: var(--gray-25);
+  --color-surface-hover: var(--gray-50);
+  --color-surface-sunken: var(--gray-50);
+  --color-surface-muted: var(--gray-100);
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-300);
+  --color-backdrop: rgb(14 26 43 / 45%);
+
+  /* text */
+  --color-text: var(--gray-900);
+  --color-text-2: var(--gray-600);
+  --color-text-muted: var(--gray-500);
+
+  /* primary action */
+  --color-primary: var(--blue-600);
+  --color-primary-strong: var(--blue-700);
+  --color-primary-soft: var(--blue-50);
+  --color-on-primary: var(--white);
+  --color-info-text: var(--blue-900);
+  --color-info-border: var(--blue-100);
+
+  /* dark areas: app header, badges, tooltips */
+  --color-header-bg: var(--navy-950);
+  --color-header-bg-hover: var(--navy-900);
+  --color-header-border: var(--navy-700);
+  --color-header-text: var(--white);
+  --color-header-text-muted: var(--navy-200);
+  --color-header-text-soft: var(--navy-300);
+  --color-inverse-bg: var(--navy-950);
+  --color-on-inverse: var(--white);
+  --color-avatar-bg: var(--navy-600);
+  --color-on-avatar: var(--white);
+
+  /* brand (logo) */
+  --color-brand-from: var(--blue-400);
+  --color-brand-to: var(--blue-700);
+  --color-on-brand: var(--white);
+
+  /* change status */
+  --color-pending: var(--amber-600);
+  --color-pending-bg: var(--amber-50);
+  --color-pending-border: var(--amber-200);
+  --color-pending-text: var(--amber-800);
+  --color-added: var(--green-700);
+  --color-added-bg: var(--green-50);
+  --color-removed: var(--red-700);
+  --color-removed-bg: var(--red-50);
+  --color-removed-border: var(--red-200);
+
+  /* data classes (privacy view) */
+  --color-dc-none: var(--gray-400);
+  --color-dc-personal: var(--pink-600);
+  --color-dc-personal-bg: var(--pink-50);
+  --color-dc-personal-text: var(--pink-800);
+  --color-dc-financial: var(--cobalt-600);
+  --color-dc-financial-bg: var(--cobalt-50);
+  --color-dc-financial-text: var(--cobalt-800);
+  --color-dc-health: var(--teal-700);
+  --color-dc-health-bg: var(--teal-50);
+  --color-dc-health-text: var(--teal-800);
+  --color-dc-confidential: var(--violet-600);
+  --color-dc-confidential-bg: var(--violet-50);
+  --color-dc-confidential-text: var(--violet-800);
+
+  /* type */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-head: 'Space Grotesk Variable', 'Space Grotesk', var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* shape, depth, layers */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 10%);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 18%);
+  --shadow-up: 0 -4px 16px rgb(16 24 40 / 6%);
+  --focus-ring: 2px solid var(--color-primary);
+  --header-h: 52px;
+  --z-header: 20;
+  --z-popup: 50;
+  --z-dialog: 60;
+  --z-tooltip: 70;
+
+  /* ---------- diagram (read by @adp/diagram-engine) ---------- */
+  --diagram-font: var(--font-sans);
+  --diagram-font-mono: var(--font-mono);
+  --diagram-canvas-bg: var(--color-surface-sunken);
+  --diagram-grid: var(--gray-350);
+  --diagram-export-bg: var(--color-surface);
+  --diagram-node-bg: var(--color-surface);
+  --diagram-node-border: var(--color-border-strong);
+  --diagram-node-text: var(--color-text);
+  --diagram-node-subtext: var(--color-text-muted);
+  --diagram-node-icon: var(--color-primary);
+  --diagram-node-icon-bg: var(--color-primary-soft);
+  --diagram-warning: var(--color-pending);
+  --diagram-group-bg: rgb(47 111 228 / 3.5%);
+  --diagram-group-border: var(--gray-450);
+  --diagram-group-icon: var(--color-text-muted);
+  --diagram-link: var(--color-text-2);
+  --diagram-link-label: var(--color-text-muted);
+  --diagram-link-label-bg: var(--color-surface);
+  --diagram-selection: var(--color-primary);
+  --diagram-on-selection: var(--color-on-primary);
+  --diagram-added: var(--color-added);
+  --diagram-added-bg: var(--color-added-bg);
+  --diagram-modified: var(--color-pending);
+  --diagram-modified-line: var(--amber-700);
+  --diagram-modified-bg: var(--color-pending-bg);
+  --diagram-removed: var(--color-removed);
+  --diagram-removed-bg: var(--color-removed-bg);
+  --diagram-privacy-none: var(--color-dc-none);
+  --diagram-privacy-none-bg: var(--color-surface);
+  --diagram-dc-personal: var(--color-dc-personal);
+  --diagram-dc-personal-bg: var(--color-dc-personal-bg);
+  --diagram-dc-personal-text: var(--color-dc-personal-text);
+  --diagram-dc-financial: var(--color-dc-financial);
+  --diagram-dc-financial-bg: var(--color-dc-financial-bg);
+  --diagram-dc-financial-text: var(--color-dc-financial-text);
+  --diagram-dc-health: var(--color-dc-health);
+  --diagram-dc-health-bg: var(--color-dc-health-bg);
+  --diagram-dc-health-text: var(--color-dc-health-text);
+  --diagram-dc-confidential: var(--color-dc-confidential);
+  --diagram-dc-confidential-bg: var(--color-dc-confidential-bg);
+  --diagram-dc-confidential-text: var(--color-dc-confidential-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  /* Base UI: lets dialog backdrops cover the whole viewport on iOS Safari */
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Popups (menus, dialogs, tooltips) are portalled to <body>. Isolating the app
+   keeps any z-index inside it from covering them. */
+.app-root {
+  isolation: isolate;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--color-primary-strong);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- shared UI primitives ---------- */
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ui-btn:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+.ui-btn:disabled,
+.ui-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ui-btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.ui-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-strong);
+}
+.ui-btn--danger {
+  color: var(--color-removed);
+}
+.ui-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+.ui-btn--icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.ui-btn--on {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-strong);
+}
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--color-surface-muted);
+  color: var(--color-text-2);
+  white-space: nowrap;
+}
+.ui-chip--live {
+  background: var(--color-added-bg);
+  color: var(--color-added);
+}
+.ui-chip--draft {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+.ui-chip--pending {
+  background: var(--color-pending-bg);
+  color: var(--color-pending-text);
+}
+.ui-chip--returned {
+  background: var(--color-removed-bg);
+  color: var(--color-removed);
+}
+.ui-chip--personal {
+  background: var(--color-dc-personal-bg);
+  color: var(--color-dc-personal-text);
+}
+.ui-chip--financial {
+  background: var(--color-dc-financial-bg);
+  color: var(--color-dc-financial-text);
+}
+.ui-chip--health {
+  background: var(--color-dc-health-bg);
+  color: var(--color-dc-health-text);
+}
+.ui-chip--confidential {
+  background: var(--color-dc-confidential-bg);
+  color: var(--color-dc-confidential-text);
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+.ui-textarea {
+  height: auto;
+  min-height: 84px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.ui-input:read-only {
+  background: var(--color-surface-hover);
+  color: var(--color-text-2);
+}
+
+.ui-field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.ui-field > span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-2);
+}
+
+.ui-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-avatar-bg);
+  color: var(--color-on-avatar);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ui-muted {
+  color: var(--color-text-muted);
+}
+.ui-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Text for screen readers only (icon-only buttons) */
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

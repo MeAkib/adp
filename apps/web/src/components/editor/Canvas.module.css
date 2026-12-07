@@ -1,0 +1,12 @@
+/* ---------------- canvas ---------------- */
+.canvas {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--color-surface-sunken);
+}
+
+.paperHost {
+  position: absolute;
+  inset: 0;
+}

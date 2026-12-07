@@ -1,0 +1,112 @@
+.emptyHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  text-align: center;
+}
+
+.emptyHint strong {
+  color: var(--color-text);
+  font-size: 15px;
+}
+
+.zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom :global(.ui-btn) {
+  border-color: transparent;
+}
+
+.zoomValue {
+  width: 44px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 12px;
+  padding: 6px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+}
+
+.legendStacked {
+  bottom: 52px;
+}
+
+.legend span::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  border-radius: 3px;
+  border: 2px solid;
+}
+
+.lgAdded::before {
+  border-color: var(--color-added) !important;
+  background: var(--color-added-bg);
+}
+
+.lgChanged::before {
+  border-color: var(--color-pending) !important;
+  border-style: dashed !important;
+  background: var(--color-pending-bg);
+}
+
+.lgRemoved::before {
+  border-color: var(--color-removed) !important;
+  border-style: dashed !important;
+  background: var(--color-removed-bg);
+}
+
+.lgPersonal::before {
+  border-color: var(--color-dc-personal) !important;
+  background: var(--color-dc-personal-bg);
+}
+
+.lgFinancial::before {
+  border-color: var(--color-dc-financial) !important;
+  background: var(--color-dc-financial-bg);
+}
+
+.lgHealth::before {
+  border-color: var(--color-dc-health) !important;
+  background: var(--color-dc-health-bg);
+}
+
+.lgConfidential::before {
+  border-color: var(--color-dc-confidential) !important;
+  background: var(--color-dc-confidential-bg);
+}
+
+.lgNone::before {
+  border-color: var(--color-dc-none) !important;
+  border-style: dashed !important;
+}

@@ -1,0 +1,25 @@
+.dialogErrors {
+  margin: 0 0 12px;
+  padding: 8px 8px 8px 24px;
+  border-radius: 6px;
+  background: var(--color-removed-bg);
+  color: var(--color-removed);
+  font-size: 13px;
+}
+
+.restoreNotes {
+  font-size: 13px;
+  color: var(--color-text-2);
+}
+.restoreNotes strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-text);
+}
+.restoreNotes p {
+  margin: 4px 0;
+}
+.restoreNotes ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}

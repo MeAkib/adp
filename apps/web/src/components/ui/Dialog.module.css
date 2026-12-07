@@ -1,0 +1,61 @@
+.backdrop {
+  /* absolute + body position: relative, as Base UI advises for iOS Safari */
+  position: absolute;
+  inset: 0;
+  min-height: 100dvh;
+  z-index: var(--z-dialog);
+  background: var(--color-backdrop);
+  transition: opacity 150ms ease;
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--z-dialog);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+  translate: -50% -50%;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  transition:
+    opacity 150ms ease,
+    scale 150ms ease;
+}
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.description {
+  margin: 0 0 14px;
+  color: var(--color-text-2);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .popup {
+    transition: none;
+  }
+}
